@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مهامي اليومية | Abdo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">مشروعي الأول على GitHub</p>
+      <h1>مهامي اليومية</h1>
+      <p class="subtitle">أضف مهمة، حدّد أولويتها، وعلّم عليها عند إنجازها. تُحفظ مهامك تلقائياً في متصفحك.</p>
+      <div class="stats" aria-live="polite">
+        <span><strong id="totalCount">0</strong> مهمة</span>
+        <span><strong id="doneCount">0</strong> منجزة</span>
+        <span><strong id="remainingCount">0</strong> متبقية</span>
+      </div>
+    </header>
+
+    <form id="taskForm" class="task-form">
+      <label class="sr-only" for="taskInput">مهمة جديدة</label>
+      <input id="taskInput" type="text" placeholder="ما الذي تريد إنجازه اليوم؟" maxlength="120" autocomplete="off" required />
+      <label class="sr-only" for="prioritySelect">الأولوية</label>
+      <select id="prioritySelect">
+        <option value="normal">أولوية عادية</option>
+        <option value="high">أولوية عالية</option>
+        <option value="low">أولوية منخفضة</option>
+      </select>
+      <button type="submit">إضافة</button>
+    </form>
+
+    <nav class="filters" aria-label="تصفية المهام">
+      <button class="filter active" data-filter="all" type="button">الكل</button>
+      <button class="filter" data-filter="active" type="button">المتبقية</button>
+      <button class="filter" data-filter="done" type="button">المنجزة</button>
+    </nav>
+
+    <ul id="taskList" class="task-list"></ul>
+    <p id="emptyState" class="empty">لا توجد مهام هنا بعد. أضف أول مهمة وابدأ.</p>
+
+    <footer>
+      <button id="clearDone" class="ghost" type="button">حذف المهام المنجزة</button>
+      <span>بُني بـ HTML وCSS وJavaScript</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
